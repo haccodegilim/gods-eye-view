@@ -7,9 +7,9 @@ services:
     region: frankfurt
     branch: main
     autoDeployTrigger: off
-    buildCommand: npm ci --include=dev && npm run doctor && npm run build
+    buildCommand: npm ci --include=dev && npm run doctor && npm run build -- --config server/hosted/vite.config.js
     startCommand: node scripts/start-render.mjs
-    healthCheckPath: /
+    healthCheckPath: /healthz
     envVars:
       - key: NODE_VERSION
         value: 24.22.2
@@ -19,5 +19,7 @@ services:
         value: none
       - key: OPENSKY_AUTH_MODE
         value: anon
+      - key: TERRAPULSE_ACCESS_PASSWORD
+        generateValue: true
       - key: TERRAPULSE_HOSTING_APPROVED
         value: "0"

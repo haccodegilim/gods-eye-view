@@ -4,7 +4,11 @@ This is a hobby preview configuration, not a hardened public deployment. Do not 
 
 ## Architecture
 
-Render builds the Vue/Vite frontend once and runs Vite preview with the upstream Node middleware. The upstream OpenSky, ADS-B, weather and wind plugins register preview middleware. Keep the browser and proxy at one origin; do not separately deploy the static build to Pages unless the API architecture is redesigned. Render's exact assigned hostname is allowed at runtime, not a wildcard. The service uses no configured provider keys; do not add credentials. Some forwarded requests can be refused by upstream security policy: do not disable the checks to fix a 403.
+Render builds the Vue/Vite frontend once and runs a separate restricted hosted preview configuration. The only registered provider proxies are anonymous OpenSky, CelesTrak, weather, wind and terrain heights, pending the data-source review. Camera, news, local receiver, key setup, voice, MCP and other provider endpoints are not installed. The hosted process receives no operator provider credentials. Keep the browser and proxy at one origin; do not separately deploy the static build to Pages unless the API architecture is redesigned. Render's exact assigned hostname is allowed at runtime, not a wildcard. The service uses no configured provider keys; do not add credentials. Some forwarded requests can be refused by upstream security policy: do not disable the checks to fix a 403.
+
+## Private access
+
+Render generates TERRAPULSE_ACCESS_PASSWORD in the service Environment settings. Use username terrapulse and that password when Safari prompts. Never put it into GitHub, a URL, frontend environment variables or a message. Use the HTTPS URL only. All hosted requests other than GET/HEAD /healthz require authentication. Basic authentication is a small private-preview control, not a public multi-user account system. Browser-managed login may persist until the browser is closed; rotate the password in Render to revoke access. A PWA may prompt again. The hosted API has a process-wide 240/minute budget and 12 concurrent requests; login failures are limited to 60/minute. The checks do not trust forwarded IPs. Do not enable hosting before the remaining data/license review and verification.
 
 ## After approval in later stages
 
