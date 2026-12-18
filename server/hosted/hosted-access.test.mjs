@@ -5,7 +5,7 @@ import { createHostedGate } from './hosted-access.js';
 
 test('hosted gate requires password, protects assets/API, and preserves no-store', async (t) => {
   const hostname = 'terrapulse-test.onrender.com';
-  const password = 'test_only_12345678901234567890';
+  const password = 'test+only/12345678901234567890=';
   const auth = 'Basic ' + Buffer.from('terrapulse:' + password).toString('base64');
   let clock = 0;
   const gate = createHostedGate({ hostname, password, now: () => clock, apiLimit: 2 });
@@ -33,6 +33,7 @@ test('hosted gate requires password, protects assets/API, and preserves no-store
   assert.equal((await call('/api/flights',{authorization:auth})).status,200);
 });
 test('weak or absent access secrets fail closed', () => {
+  assert.doesNotThrow(() => createHostedGate({hostname:'test.onrender.com', password:'B0jrphAPOY7pg92AN0c9MN4yecczLMdwnx4OkA1KFUk='}));
   assert.throws(() => createHostedGate({hostname:'test.onrender.com', password:'short'}));
   assert.throws(() => createHostedGate({hostname:'test.onrender.com'}));
 });

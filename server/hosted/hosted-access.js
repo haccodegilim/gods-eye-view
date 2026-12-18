@@ -2,7 +2,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 
 const digest = (value) => createHash('sha256').update(value).digest();
 export function validAccessPassword(value) {
-  return typeof value === 'string' && /^[A-Za-z0-9_-]{24,128}$/.test(value);
+  return typeof value === 'string' && /^[A-Za-z0-9_+\/=-]{24,128}$/.test(value);
 }
 
 // All hosted requests, including static assets and workers, require access.
@@ -10,7 +10,7 @@ export function validAccessPassword(value) {
 export function createHostedGate({
   password, hostname, now = Date.now, apiLimit = 240, maxActive = 12,
 } = {}) {
-  if (!validAccessPassword(password)) throw new Error('Set a strong TERRAPULSE_ACCESS_PASSWORD (24–128 URL-safe characters).');
+  if (!validAccessPassword(password)) throw new Error('Set a strong TERRAPULSE_ACCESS_PASSWORD (24–128 base64 or URL-safe characters).');
   if (!hostname || !/^[a-z0-9-]+\.onrender\.com$/i.test(hostname)) throw new Error('Missing exact Render hostname.');
   const expected = digest('Basic ' + Buffer.from('terrapulse:' + password).toString('base64'));
   let windowStart = now(), failures = 0, apiCount = 0, active = 0;
