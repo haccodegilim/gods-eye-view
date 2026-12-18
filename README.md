@@ -1,3 +1,20 @@
+# TerraPulse
+
+TerraPulse is an independent, unofficial fork of [God's Eye View](https://github.com/bilawalsidhu/gods-eye-view) by Bilawal Sidhu, adapted for mobile-first exploration of public geospatial and environmental data.
+
+- [Open this fork in Codespaces](https://github.com/codespaces/new?repo=1502500467)
+- [MIT code license and third-party exclusions](LICENSE)
+- [Data sources and attribution](DATA_SOURCES.md)
+- [Upstream security model](SECURITY.md)
+
+TerraPulse is not affiliated with or endorsed by Metaversity LLC, Halfpixel, or the upstream project. God's Eye View is a trademark of Metaversity LLC. The original copyright, third-party data terms and credits are retained. This fork is not yet verified for public hosting.
+
+---
+
+## Upstream documentation (retained for reference)
+
+The following original README describes the upstream project, its official links, screenshots, and claims; those are not TerraPulse's own branding or endorsements.
+
 <div align="center">
 
 # 🌐 God's Eye View
