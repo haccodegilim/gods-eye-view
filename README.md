@@ -9,6 +9,10 @@ TerraPulse is an independent, unofficial fork of [God's Eye View](https://github
 
 TerraPulse is not affiliated with or endorsed by Metaversity LLC, Halfpixel, or the upstream project. God's Eye View is a trademark of Metaversity LLC. The original copyright, third-party data terms and credits are retained. This fork is not yet verified for public hosting.
 
+### Install on iPhone
+
+Open the HTTPS preview or deployed site in Safari, choose Share → Add to Home Screen, then open TerraPulse from its icon. The standalone manifest and the 180px Apple touch icon are included. The network-only service worker deliberately does not cache any map, live API response, login page, token or private data. An offline navigation shows a static reconnect screen; the globe needs internet. This is not a production security boundary. Keep the Codespaces port private.
+
 ---
 
 ## Upstream documentation (retained for reference)

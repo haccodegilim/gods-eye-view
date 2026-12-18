@@ -26,5 +26,11 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "lang": "en",
+  "categories": [
+    "education",
+    "weather",
+    "utilities"
   ]
 }
