@@ -1,0 +1,16 @@
+{
+  "name": "Globe development (Node 24)",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "forwardPorts": [
+    4173
+  ],
+  "portsAttributes": {
+    "4173": {
+      "label": "Globe preview",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/codespaces.sh install",
+  "postStartCommand": "bash .devcontainer/codespaces.sh start",
+  "waitFor": "postStartCommand"
+}
