@@ -1,0 +1,23 @@
+# TerraPulse hobby deployment. Do not enable until security/data review is complete.
+services:
+  - type: web
+    name: terrapulse
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeployTrigger: off
+    buildCommand: npm ci --include=dev && npm run doctor && npm run build
+    startCommand: node scripts/start-render.mjs
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.2
+      - key: PUPPETEER_SKIP_DOWNLOAD
+        value: "true"
+      - key: GEV_KEY_SETUP_TRUSTED_PEERS
+        value: none
+      - key: OPENSKY_AUTH_MODE
+        value: anon
+      - key: TERRAPULSE_HOSTING_APPROVED
+        value: "0"
