@@ -46,7 +46,8 @@ import { encodedBody, gzipBody } from '../common/compress.js';
  * holds off only the route that failed, so a bad SATCAT answer never stops
  * TLE refreshes.
  */
-export function celestrakProxy({ extraGroups = [] } = {}) {
+export function celestrakProxy({ extraGroups = [], pauseOnError = false } = {}) {
+  let pausedAfterError = false;
   const TLE_TTL_MS = 6 * 3600_000;
   const SATCAT_TTL_MS = 24 * 3600_000;
   const CACHE_DIR = path.join(process.cwd(), '.gev-cache');
@@ -158,6 +159,7 @@ export function celestrakProxy({ extraGroups = [] } = {}) {
     }
 
     async function fetchUpstream(group) {
+      if (pausedAfterError) throw new Error('CelesTrak paused after an upstream error; review before restarting');
       const url = feed.upstreamUrl(group);
       const signal = AbortSignal.timeout(20000);
       const res = await fetch(url.toString(), {
@@ -200,6 +202,10 @@ export function celestrakProxy({ extraGroups = [] } = {}) {
               return fresh;
             })
             .catch((err) => {
+              if (pauseOnError && !pausedAfterError) {
+                pausedAfterError = true;
+                console.warn('[celestrak-proxy] hosted upstream paused; operator review required before restarting');
+              }
               if (Date.now() >= feedCooldownUntil)
                 feedCooldownUntil = Date.now() + 60000;
               console.warn(

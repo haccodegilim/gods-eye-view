@@ -1,4 +1,5 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
+import { isHostedApiAllowed } from './api-policy.js';
 
 const digest = (value) => createHash('sha256').update(value).digest();
 export function validAccessPassword(value) {
@@ -66,6 +67,7 @@ export function createHostedGate({
     if (origin && origin !== 'https://' + hostname && origin !== 'https://' + hostname + ':443') return send(403, 'Origin not allowed');
     const isApi = /^\/api(?:$|[/.])/i.test(path);
     if (!isApi) return next();
+    if (!isHostedApiAllowed(path)) return send(404, 'Data source not available');
     if (req.headers['sec-fetch-site'] && !['same-origin', 'none'].includes(req.headers['sec-fetch-site'])) return send(403, 'Cross-site API request');
     if (++apiCount > apiLimit || active >= maxActive) return send(429, 'Data request limit', { 'Retry-After': '60' });
     active++;

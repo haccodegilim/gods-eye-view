@@ -21,7 +21,7 @@ On iPhone, iPad and other detected mobile devices, TerraPulse starts with the Lo
 
 ### Hosting preparation
 
-See [Render deployment notes](docs/TERRAPULSE_HOSTING.md). Deployment is blocked by default until the security and data-source reviews are complete. No public service has been created.
+See [Render deployment notes](docs/TERRAPULSE_HOSTING.md). The Blueprint is prepared for a password-protected personal, non-commercial preview. [Data-use review](docs/TERRAPULSE_DATA_REVIEW.md). No hosted service has been created; build and live checks remain required.
 
 ## Upstream documentation (retained for reference)
 

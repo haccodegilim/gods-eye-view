@@ -19,18 +19,19 @@ test('hosted gate requires password, protects assets/API, and preserves no-store
   const url = 'http://127.0.0.1:' + server.address().port;
   const call = (path, headers = {}, method = 'GET') => fetch(url + path, {method, headers: {host:hostname,...headers}});
   assert.equal((await call('/healthz')).status, 200);
-  for (const path of ['/', '/sw.js', '/assets/example.js', '/api/flights']) assert.equal((await call(path)).status,401);
+  for (const path of ['/', '/sw.js', '/assets/example.js', '/api/weather/manifest']) assert.equal((await call(path)).status,401);
   assert.equal((await call('/', {authorization:auth, host:'unrelated.example'})).status,403);
   const ok = await call('/', {authorization:auth});
   assert.equal(ok.status,200);
   assert.equal(ok.headers.get('cache-control'),'private, no-store');
-  assert.equal((await call('/api/flights',{authorization:auth},'POST')).status,405);
-  assert.equal((await call('/api/flights',{authorization:auth,origin:'https://other.example'})).status,403);
-  assert.equal((await call('/api/flights',{authorization:auth})).status,200);
-  assert.equal((await call('/api/flights',{authorization:auth})).status,200);
-  assert.equal((await call('/api/flights',{authorization:auth})).status,429);
+  assert.equal((await call('/api/weather/manifest',{authorization:auth},'POST')).status,405);
+  for (const path of ['/api/flights','/api/military','/api/satellites/classified','/api/setup/status','/api/cctv/sources','/api/news/feed','/api/celestrak/active']) assert.equal((await call(path,{authorization:auth})).status,404);
+  assert.equal((await call('/api/weather/manifest',{authorization:auth,origin:'https://other.example'})).status,403);
+  assert.equal((await call('/api/weather/manifest',{authorization:auth})).status,200);
+  assert.equal((await call('/api/weather/manifest',{authorization:auth})).status,200);
+  assert.equal((await call('/api/weather/manifest',{authorization:auth})).status,429);
   clock += 60_001;
-  assert.equal((await call('/api/flights',{authorization:auth})).status,200);
+  assert.equal((await call('/api/weather/manifest',{authorization:auth})).status,200);
 });
 test('weak or absent access secrets fail closed', () => {
   assert.doesNotThrow(() => createHostedGate({hostname:'test.onrender.com', password:'B0jrphAPOY7pg92AN0c9MN4yecczLMdwnx4OkA1KFUk='}));

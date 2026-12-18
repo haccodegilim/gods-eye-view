@@ -1,3 +1,4 @@
+import { hostedSources, hostedAvailability } from '../hostedPolicy.js';
 import { createSurfaceServices } from '../app/surfaceServices.js';
 import { createApplicationRequestServices } from '../services/requests.js';
 import { createApplicationCatalog } from '../app/constructCatalog.js';
@@ -15,16 +16,23 @@ export function createStandaloneCatalog({
     signal,
   }),
 } = {}) {
-  return createApplicationCatalog({
+  const hosted = import.meta.env?.TERRAPULSE_HOSTED === true;
+  const selectedSources = createStandaloneLayerSources(sources);
+  const catalog = createApplicationCatalog({
     nepalBoundaryResolver,
     surface,
-    sources: createStandaloneLayerSources(sources),
-    streetLevelProviders,
+    sources: hosted ? hostedSources(selectedSources) : selectedSources,
+    streetLevelProviders: hosted ? [] : streetLevelProviders,
     signal,
     vesselOptions: {
       maxRows: import.meta.env?.VITE_AIS_LIVE_MAX_ROWS,
       maxLabels: import.meta.env?.VITE_AIS_LIVE_LABEL_MAX_ROWS,
     },
+  });
+  if (!hosted) return catalog;
+  return Object.freeze({
+    ...catalog,
+    getSourceAvailability: (id) => hostedAvailability(id, catalog.getSourceAvailability),
   });
 }
 

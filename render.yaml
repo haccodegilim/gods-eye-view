@@ -1,4 +1,4 @@
-# TerraPulse hobby deployment. Do not enable until security/data review is complete.
+# TerraPulse private, non-commercial preview. Auth is mandatory.
 services:
   - type: web
     name: terrapulse
@@ -7,7 +7,7 @@ services:
     region: frankfurt
     branch: main
     autoDeployTrigger: off
-    buildCommand: npm ci --include=dev && npm run doctor && npm run build -- --config server/hosted/vite.config.js
+    buildCommand: npm ci --include=dev && npm run doctor && node --test src/mobilePerformance.test.mjs src/pwaServiceWorker.test.mjs src/hostedPolicy.test.mjs server/hosted/hosted-access.test.mjs && npm run build -- --config server/hosted/vite.config.js && node scripts/prepare-hosted-dist.mjs
     startCommand: node scripts/start-render.mjs
     healthCheckPath: /healthz
     envVars:
@@ -22,4 +22,4 @@ services:
       - key: TERRAPULSE_ACCESS_PASSWORD
         generateValue: true
       - key: TERRAPULSE_HOSTING_APPROVED
-        value: "0"
+        value: "1"

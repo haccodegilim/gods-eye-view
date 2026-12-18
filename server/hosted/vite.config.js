@@ -2,7 +2,6 @@ import { defineConfig } from 'vite';
 import { createBrowserViteConfig } from '../../build/vite.js';
 import { resolveAllowedHosts } from '../../build/allowedHosts.js';
 import { hostedAccessPlugin } from './hosted-access.js';
-import { openSkyProxy } from '../providers/aircraft/opensky.js';
 import { celestrakProxy } from '../providers/space.js';
 import { weatherProxy } from '../providers/weather.js';
 import { windProxy } from '../providers/wind.js';
@@ -24,8 +23,7 @@ export default defineConfig(({ command, isPreview }) => {
     mapillaryToken: '',
     plugins: [
       hostedAccessPlugin({ password: process.env.TERRAPULSE_ACCESS_PASSWORD, hostname }),
-      openSkyProxy(),
-      celestrakProxy(),
+      celestrakProxy({ pauseOnError: true }),
       weatherProxy(),
       windProxy(),
       terrainHeightsProxy(),
@@ -34,5 +32,5 @@ export default defineConfig(({ command, isPreview }) => {
   });
   // Ignore checkout dotenv files and VITE_* overrides in the hosted build.
   // Render environment credentials are never embedded in the client.
-  return { ...config, envDir: false, envPrefix: 'TERRAPULSE_UNUSED_PUBLIC_', preview: { ...config.preview, cors: false } };
+  return { ...config, define: { ...config.define, 'import.meta.env.TERRAPULSE_HOSTED': 'true' }, envDir: false, envPrefix: 'TERRAPULSE_UNUSED_PUBLIC_', preview: { ...config.preview, cors: false } };
 });

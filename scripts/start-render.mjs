@@ -1,10 +1,10 @@
 import { spawn } from 'node:child_process';
 import { validAccessPassword } from '../server/hosted/hosted-access.js';
 
-// Fail closed pending the fork's security and third-party data review.
+// Fail closed unless the limited private, non-commercial preview is explicitly enabled.
 // This switch is a deployment guard, NOT user authentication.
 if (process.env.TERRAPULSE_HOSTING_APPROVED !== '1') {
-  console.error('TerraPulse hosting is disabled pending security and data-source review.');
+  console.error('TerraPulse private hosting is disabled.');
   process.exit(1);
 }
 if (!validAccessPassword(process.env.TERRAPULSE_ACCESS_PASSWORD)) {

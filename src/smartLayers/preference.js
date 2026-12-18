@@ -17,7 +17,7 @@ function defaultStorage() {
  * @returns {boolean}
  */
 export function readSmartLayersEnabled(storage = defaultStorage()) {
-  const fallback = !isMobilePerformanceDevice();
+  const fallback = import.meta.env?.TERRAPULSE_HOSTED !== true && !isMobilePerformanceDevice();
   if (!storage || typeof storage.getItem !== 'function') return fallback;
   try {
     const saved = storage.getItem(SMART_LAYERS_STORAGE_KEY);
