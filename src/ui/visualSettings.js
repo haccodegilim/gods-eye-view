@@ -1,3 +1,4 @@
+import { isMobilePerformanceDevice } from '../mobilePerformance.js';
 import { clampScopeFeatherPct } from '../scopeMaskPolicy.js';
 import {
   STYLE_STATUS_LABELS,
@@ -936,7 +937,15 @@ export class VisualSettings {
    *   current HUD layout (Visual's reset).
    */
   _applyGlobalPostDefaults({ keepHudVariant = false } = {}) {
-    const defaults = GLOBAL_POST_DEFAULTS;
+    const defaults = isMobilePerformanceDevice()
+      ? {
+          ...GLOBAL_POST_DEFAULTS,
+          bloom: { ...GLOBAL_POST_DEFAULTS.bloom, enabled: false },
+          sharpen: { ...GLOBAL_POST_DEFAULTS.sharpen, enabled: false },
+          detectionMode: 'OFF',
+          celestialRing: false,
+        }
+      : GLOBAL_POST_DEFAULTS;
     if (typeof defaults.bloom?.intensity === 'number') {
       this._setBloomIntensity(clampBloomIntensity(defaults.bloom.intensity), {
         syncShare: false,

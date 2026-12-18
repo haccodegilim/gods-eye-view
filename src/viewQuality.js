@@ -1,3 +1,4 @@
+import { isMobilePerformanceDevice } from './mobilePerformance.js';
 /** Graphics quality in the Display panel. Auto resolves once per renderer boot. */
 const STORAGE_KEY = 'godsEyeView.qualityPreset';
 const PRESETS = {
@@ -134,7 +135,7 @@ export function createViewQuality({ quality, store, storage }) {
     (browser?.screen?.width || 0) *
     (browser?.screen?.height || 0) *
     (toPage * Math.min(nativeDpr, PRESETS.high.dprCap)) ** 2;
-  const tier = resolveAutoQuality(browser);
+  const tier = isMobilePerformanceDevice() ? 'low' : resolveAutoQuality(browser);
   const auto =
     tier === 'high' && highPixels > AUTO_HIGH_MAX_PIXELS ? 'balanced' : tier;
   const knobs = probe?.knobs ?? quality?.knobs?.();

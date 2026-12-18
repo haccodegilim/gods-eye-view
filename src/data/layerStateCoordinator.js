@@ -1,3 +1,4 @@
+import { isMobilePerformanceDevice } from '../mobilePerformance.js';
 /**
  * Applies layer state to the running application: restores shared and stored
  * layer choices and persists changes to browser storage.
@@ -164,7 +165,10 @@ export class LayerStateCoordinator {
     if (!selected && startLayerIds.length) {
       // The layers the application starts with when nothing names any:
       // restored passively, so they are never written as the user's choice.
-      selected = this._normalize({ enabledLayerIds: startLayerIds });
+      selected = this._normalize({
+        enabledLayerIds: startLayerIds,
+        ...(isMobilePerformanceDevice() ? { options: { flights: { models3d: false } } } : {}),
+      });
       this._source = 'start';
     } else if (!selected && !allowLocalState) {
       // A valid historical camera/style share with no v2 layer payload keeps

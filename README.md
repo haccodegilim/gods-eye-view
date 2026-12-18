@@ -15,6 +15,10 @@ Open the HTTPS preview or deployed site in Safari, choose Share → Add to Home 
 
 ---
 
+### Mobile performance
+
+On iPhone, iPad and other detected mobile devices, TerraPulse starts with the Low graphics preset (Auto), a 30 FPS default, earthquakes and civilian flights, with Smart Layers, fleet 3D models, sharpen and detection overlays off. Users can change these settings; explicit saved quality/FPS/Smart Layers choices and authored shared views keep their existing behavior. Desktop defaults are unchanged. These are performance defaults, not security or data-access restrictions.
+
 ## Upstream documentation (retained for reference)
 
 The following original README describes the upstream project, its official links, screenshots, and claims; those are not TerraPulse's own branding or endorsements.

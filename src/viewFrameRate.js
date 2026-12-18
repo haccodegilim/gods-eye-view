@@ -1,3 +1,4 @@
+import { isMobilePerformanceDevice } from './mobilePerformance.js';
 /**
  * The Display panel's Frame rate: the most frames a second the globe draws,
  * whatever moves (src/renderGovernor.js `setFrameRateCap`), from 30 to 240 or
@@ -28,15 +29,15 @@ export function frameRateOf(value) {
 }
 
 /** The saved rate, or DEFAULT_FRAME_RATE. */
-function readSaved(storage) {
+function readSaved(storage, fallback) {
   try {
     const saved = storage?.getItem(STORAGE_KEY);
     return (
       (saved === null || saved === undefined ? null : frameRateOf(saved)) ??
-      DEFAULT_FRAME_RATE
+      fallback
     );
   } catch {
-    return DEFAULT_FRAME_RATE;
+    return fallback;
   }
 }
 
@@ -51,10 +52,12 @@ function readSaved(storage) {
  */
 export function createViewFrameRate({
   store,
-  storage = globalThis.localStorage,
+  storage,
   apply = setFrameRateCap,
 }) {
-  let fps = readSaved(storage);
+  try { storage ??= globalThis.localStorage; } catch { /* storage unavailable */ }
+  const fallback = isMobilePerformanceDevice() ? 30 : DEFAULT_FRAME_RATE;
+  let fps = readSaved(storage, fallback);
   apply(fps);
 
   function publish() {

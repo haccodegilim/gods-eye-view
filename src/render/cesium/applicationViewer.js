@@ -1,3 +1,4 @@
+import { isMobilePerformanceDevice } from '../../mobilePerformance.js';
 import * as Cesium from 'cesium';
 import { applyModelAtmosphereWorkaround } from '../../app/atmosphereCompat.js';
 import { frameRateCap } from '../../renderGovernor.js';
@@ -175,14 +176,18 @@ export function createApplicationViewer({
     container,
     applicationViewerOptions(creditContainer, {
       showRenderLoopErrors,
-      msaa,
+      msaa: msaa ?? (isMobilePerformanceDevice() ? 0 : undefined),
     }),
   );
   try {
     // Until the render governor takes over (src/renderGovernor.js, installed
     // by src/app/scene.js), tick at its cap (the Display panel's Frame rate;
     // undefined, the display's rate, when unlimited).
-    viewer.targetFrameRate = frameRateCap() || undefined;
+    viewer.targetFrameRate = (isMobilePerformanceDevice() ? 30 : frameRateCap()) || undefined;
+    if (isMobilePerformanceDevice()) {
+      viewer.useBrowserRecommendedResolution = true;
+      viewer.resolutionScale = 1;
+    }
     // No double-click follow or zoom: the Viewer's own (it tracked or
     // zoomed to the entity picked) is off. Following is a layer's click.
     viewer.screenSpaceEventHandler.removeInputAction(

@@ -1,3 +1,4 @@
+import { isMobilePerformanceDevice } from '../mobilePerformance.js';
 export const SMART_LAYERS_STORAGE_KEY = 'gev:smart-layers:v1';
 
 function defaultStorage() {
@@ -10,17 +11,21 @@ function defaultStorage() {
 
 /**
  * Read the persisted Smart Layers switch. Absent, unknown or unreadable values
- * default to enabled (`true`); only `'0'` turns it off.
+ * use the device default (off on mobile, on elsewhere). An explicit choice wins.
  *
  * @param {Pick<Storage, 'getItem'>|null} [storage]
  * @returns {boolean}
  */
 export function readSmartLayersEnabled(storage = defaultStorage()) {
-  if (!storage || typeof storage.getItem !== 'function') return true;
+  const fallback = !isMobilePerformanceDevice();
+  if (!storage || typeof storage.getItem !== 'function') return fallback;
   try {
-    return storage.getItem(SMART_LAYERS_STORAGE_KEY) !== '0';
+    const saved = storage.getItem(SMART_LAYERS_STORAGE_KEY);
+    if (saved === '0') return false;
+    if (saved === '1') return true;
+    return fallback;
   } catch {
-    return true;
+    return fallback;
   }
 }
 
